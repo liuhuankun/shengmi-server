@@ -44,11 +44,11 @@
             <version>2.1.10</version>
         </dependency>
 
-        <!-- MySQL Connector for MySQL 5.7 -->
+        <!-- MySQL Connector for MySQL 8.0 -->
         <dependency>
             <groupId>mysql</groupId>
             <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.49</version>
+            <version>8.0.33</version>
             <scope>runtime</scope>
         </dependency>
 

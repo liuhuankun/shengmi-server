@@ -1,6 +1,0 @@
-com/shengmi/server/controller/HelloController.class
-com/shengmi/server/ShengmiServerApplication.class
-com/shengmi/server/mapper/UserMapper.class
-com/shengmi/server/entity/User.class
-com/shengmi/server/controller/UserController.class
-com/shengmi/server/service/UserService.class

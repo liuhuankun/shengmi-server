@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shengmi.server.mapper.UserCollectionMapper">
+    
+    <!-- 收藏结果映射 -->
+    <resultMap id="UserCollectionResultMap" type="com.shengmi.server.entity.UserCollection">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="recipe_id" property="recipeId" jdbcType="BIGINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    
+    <!-- 菜谱结果映射 -->
+    <resultMap id="RecipeResultMap" type="com.shengmi.server.entity.Recipe">
+        <id column="id" property="id" jdbcType="BIGINT"/>
+        <result column="title" property="title" jdbcType="VARCHAR"/>
+        <result column="description" property="description" jdbcType="LONGVARCHAR"/>
+        <result column="cover_image" property="coverImage" jdbcType="VARCHAR"/>
+        <result column="ingredients" property="ingredients" jdbcType="LONGVARCHAR"/>
+        <result column="steps" property="steps" jdbcType="LONGVARCHAR"/>
+        <result column="difficulty" property="difficulty" jdbcType="TINYINT"/>
+        <result column="cook_time" property="cookTime" jdbcType="INTEGER"/>
+        <result column="servings" property="servings" jdbcType="TINYINT"/>
+        <result column="category_id" property="categoryId" jdbcType="BIGINT"/>
+        <result column="user_id" property="userId" jdbcType="BIGINT"/>
+        <result column="like_count" property="likeCount" jdbcType="INTEGER"/>
+        <result column="collect_count" property="collectCount" jdbcType="INTEGER"/>
+        <result column="view_count" property="viewCount" jdbcType="INTEGER"/>
+        <result column="status" property="status" jdbcType="TINYINT"/>
+        <result column="create_time" property="createTime" jdbcType="TIMESTAMP"/>
+        <result column="update_time" property="updateTime" jdbcType="TIMESTAMP"/>
+    </resultMap>
+    
+    <!-- 添加收藏 -->
+    <insert id="insert" parameterType="com.shengmi.server.entity.UserCollection" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_collections (user_id, recipe_id, create_time)
+        VALUES (#{userId}, #{recipeId}, #{createTime})
+    </insert>
+    
+    <!-- 取消收藏 -->
+    <delete id="delete">
+        DELETE FROM user_collections 
+        WHERE user_id = #{userId} AND recipe_id = #{recipeId}
+    </delete>
+    
+    <!-- 检查是否已收藏 -->
+    <select id="selectByUserAndRecipe" resultMap="UserCollectionResultMap">
+        SELECT id, user_id, recipe_id, create_time
+        FROM user_collections
+        WHERE user_id = #{userId} AND recipe_id = #{recipeId}
+    </select>
+    
+    <!-- 获取用户收藏的菜谱列表 -->
+    <select id="selectCollectedRecipes" resultMap="RecipeResultMap">
+        SELECT r.id, r.title, r.description, r.cover_image, r.ingredients, r.steps, 
+               r.difficulty, r.cook_time, r.servings, r.category_id, r.user_id,
+               r.like_count, r.collect_count, r.view_count, r.status, 
+               r.create_time, r.update_time
+        FROM recipes r
+        INNER JOIN user_collections uc ON r.id = uc.recipe_id
+        WHERE uc.user_id = #{userId} AND r.status = 1
+        ORDER BY uc.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <!-- 获取用户收藏数量 -->
+    <select id="countByUserId" resultType="int">
+        SELECT COUNT(*)
+        FROM user_collections uc
+        INNER JOIN recipes r ON uc.recipe_id = r.id
+        WHERE uc.user_id = #{userId} AND r.status = 1
+    </select>
+    
+</mapper>

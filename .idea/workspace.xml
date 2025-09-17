@@ -4,37 +4,57 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="1501258f-75a5-495b-872e-287e17204b61" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.vscode/settings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/ShengmiServerApplication.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/HelloController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/UserController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/entity/User.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/mapper/UserMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/sql/init.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/ShengmiServerApplication.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/HelloController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/UserController.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/entity/User.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/mapper/UserMapper.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/UserService.class" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/mapper/UserMapper.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/classes/sql/init.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
+    <list default="true" id="1501258f-75a5-495b-872e-287e17204b61" name="Changes" comment="新建项目">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/AIController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/FileAccessController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/FileUploadController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/RecipeController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/UserCollectionController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/entity/Recipe.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/entity/UserCollection.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/mapper/RecipeMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/mapper/UserCollectionMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/QwenVisionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/RecipeService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserCollectionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/mapper/RecipeMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/resources/mapper/UserCollectionMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/AIController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/FileAccessController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/FileUploadController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/RecipeController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/UserCollectionController.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/entity/Recipe.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/entity/UserCollection.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/mapper/RecipeMapper.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/mapper/UserCollectionMapper.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/QwenVisionService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/RecipeService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/UserCollectionService.class" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/mapper/RecipeMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/target/classes/mapper/UserCollectionMapper.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uploads/images/20250915_202322_be105afd.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/controller/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/shengmi/server/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/mapper/UserMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/sql/init.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/sql/init.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/ShengmiServerApplication.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/ShengmiServerApplication.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/HelloController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/HelloController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/UserController.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/controller/UserController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/entity/User.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/entity/User.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/mapper/UserMapper.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/mapper/UserMapper.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/UserService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/shengmi/server/service/UserService.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/mapper/UserMapper.xml" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/mapper/UserMapper.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/classes/sql/init.sql" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/sql/init.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -65,12 +85,13 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.ShengmiServerApplication.executor": "Run",
+    "Application.ShengmiServerApplication.executor": "Debug",
     "Maven.shengmi-server [clean].executor": "Run",
     "Maven.shengmi-server [install].executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "feat/init",
     "last_opened_file_path": "/Users/cckwen/IdeaProjects/shengmi-server",
@@ -105,6 +126,40 @@
       <option name="presentableId" value="Default" />
       <updated>1757591205316</updated>
     </task>
+    <task id="LOCAL-00001" summary="新建项目">
+      <option name="closed" value="true" />
+      <created>1757600831404</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1757600831404</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="新建项目" />
+    <option name="LAST_COMMIT_MESSAGE" value="新建项目" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/shengmi/server/service/QwenVisionService.java</url>
+          <line>193</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserService.java</url>
+          <line>96</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/main/java/com/shengmi/server/service/UserService.java</url>
+          <line>98</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

@@ -14,6 +14,10 @@ public class User {
     private String username;
     private String email;
     private String password;
+    private String nickname;
+    private String avatarUrl;
+    private String phone;
+    private Integer gender; // 性别:0-未知,1-男,2-女
     private Integer status; // 状态:0-禁用,1-启用
     private LocalDateTime createTime;
     private LocalDateTime updateTime;
@@ -63,6 +67,38 @@ public class User {
         this.password = password;
     }
     
+    public String getNickname() {
+        return nickname;
+    }
+    
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+    }
+    
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+    
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+    
+    public String getPhone() {
+        return phone;
+    }
+    
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+    
+    public Integer getGender() {
+        return gender;
+    }
+    
+    public void setGender(Integer gender) {
+        this.gender = gender;
+    }
+    
     public Integer getStatus() {
         return status;
     }
@@ -93,6 +129,11 @@ public class User {
                 "id=" + id +
                 ", username='" + username + '\'' +
                 ", email='" + email + '\'' +
+                ", password='" + password + '\'' +
+                ", nickname='" + nickname + '\'' +
+                ", avatarUrl='" + avatarUrl + '\'' +
+                ", phone='" + phone + '\'' +
+                ", gender=" + gender +
                 ", status=" + status +
                 ", createTime=" + createTime +
                 ", updateTime=" + updateTime +

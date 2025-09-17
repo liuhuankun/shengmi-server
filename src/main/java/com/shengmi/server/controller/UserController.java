@@ -23,124 +23,57 @@ public class UserController {
     @Autowired
     private UserService userService;
     
-    /**
-     * 获取所有用户
-     * 
-     * @return 用户列表
-     */
-    @GetMapping
-    public ResponseEntity<Map<String, Object>> getAllUsers() {
-        Map<String, Object> response = new HashMap<>();
-        try {
-            List<User> users = userService.getAllUsers();
-            response.put("status", "success");
-            response.put("data", users);
-            response.put("message", "获取用户列表成功");
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            response.put("status", "error");
-            response.put("message", "获取用户列表失败: " + e.getMessage());
-            return ResponseEntity.internalServerError().body(response);
-        }
-    }
     
     /**
-     * 根据ID获取用户
+     * 用户登录
      * 
-     * @param id 用户ID
-     * @return 用户信息
+     * @param loginRequest 登录请求（包含用户名和密码）
+     * @return 登录结果
      */
-    @GetMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> getUserById(@PathVariable Long id) {
+    @PostMapping("/login")
+    public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> loginRequest) {
         Map<String, Object> response = new HashMap<>();
+        
         try {
-            User user = userService.getUserById(id);
+            String username = loginRequest.get("username");
+            String password = loginRequest.get("password");
+            
+            // 验证参数
+            if (username == null || username.trim().isEmpty()) {
+                response.put("status", "error");
+                response.put("message", "用户名不能为空");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            if (password == null || password.trim().isEmpty()) {
+                response.put("status", "error");
+                response.put("message", "密码不能为空");
+                return ResponseEntity.badRequest().body(response);
+            }
+            
+            // 调用用户服务进行登录验证
+            User user = userService.login(username, password);
+            
             if (user != null) {
+                // 登录成功，不返回密码
+                user.setPassword(null);
+                
                 response.put("status", "success");
-                response.put("data", user);
-                response.put("message", "获取用户信息成功");
+                response.put("data", Map.of(
+                    "user", user,
+                    "token", "mock-jwt-token-" + user.getId() // 简化实现，实际项目中应使用JWT
+                ));
+                response.put("message", "登录成功");
                 return ResponseEntity.ok(response);
             } else {
                 response.put("status", "error");
-                response.put("message", "用户不存在");
-                return ResponseEntity.notFound().build();
+                response.put("message", "用户名或密码错误");
+                return ResponseEntity.badRequest().body(response);
             }
+            
         } catch (Exception e) {
             response.put("status", "error");
-            response.put("message", "获取用户信息失败: " + e.getMessage());
-            return ResponseEntity.internalServerError().body(response);
-        }
-    }
-    
-    /**
-     * 创建用户
-     * 
-     * @param user 用户信息
-     * @return 创建结果
-     */
-    @PostMapping
-    public ResponseEntity<Map<String, Object>> createUser(@RequestBody User user) {
-        Map<String, Object> response = new HashMap<>();
-        try {
-            User createdUser = userService.createUser(user);
-            response.put("status", "success");
-            response.put("data", createdUser);
-            response.put("message", "创建用户成功");
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            response.put("status", "error");
-            response.put("message", "创建用户失败: " + e.getMessage());
-            return ResponseEntity.internalServerError().body(response);
-        }
-    }
-    
-    /**
-     * 更新用户信息
-     * 
-     * @param id 用户ID
-     * @param user 用户信息
-     * @return 更新结果
-     */
-    @PutMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> updateUser(@PathVariable Long id, @RequestBody User user) {
-        Map<String, Object> response = new HashMap<>();
-        try {
-            user.setId(id);
-            User updatedUser = userService.updateUser(user);
-            response.put("status", "success");
-            response.put("data", updatedUser);
-            response.put("message", "更新用户成功");
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            response.put("status", "error");
-            response.put("message", "更新用户失败: " + e.getMessage());
-            return ResponseEntity.internalServerError().body(response);
-        }
-    }
-    
-    /**
-     * 删除用户
-     * 
-     * @param id 用户ID
-     * @return 删除结果
-     */
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> deleteUser(@PathVariable Long id) {
-        Map<String, Object> response = new HashMap<>();
-        try {
-            boolean deleted = userService.deleteUser(id);
-            if (deleted) {
-                response.put("status", "success");
-                response.put("message", "删除用户成功");
-                return ResponseEntity.ok(response);
-            } else {
-                response.put("status", "error");
-                response.put("message", "用户不存在或删除失败");
-                return ResponseEntity.notFound().build();
-            }
-        } catch (Exception e) {
-            response.put("status", "error");
-            response.put("message", "删除用户失败: " + e.getMessage());
+            response.put("message", "登录失败: " + e.getMessage());
             return ResponseEntity.internalServerError().body(response);
         }
     }
