@@ -86,27 +86,12 @@ public class AIController {
                 ingredientNames.add((String) ingredient.get("name"));
             }
             
-            // 步骤3：调用推荐服务获取菜谱
-            List<Recipe> recommendedRecipes = callRecommendationService(ingredientNames, "ingredient", limit);
-            
-            // 步骤4：计算匹配度
-            List<Map<String, Object>> recipesWithScore = new ArrayList<>();
-            for (Recipe recipe : recommendedRecipes) {
-                Map<String, Object> recipeData = new HashMap<>();
-                recipeData.put("recipe", recipe);
-                recipeData.put("matchedIngredients", getMatchedIngredients(recipe, ingredientNames));
-                recipeData.put("matchScore", calculateMatchScore(recipe, ingredientNames));
-                recipesWithScore.add(recipeData);
-            }
-            
             response.put("status", "success");
             response.put("data", Map.of(
                 "mode", "ingredient-to-recipe",
-                "recognizedIngredients", ingredients,
-                "recommendedRecipes", recipesWithScore,
-                "totalCount", recipesWithScore.size()
+                "recognizedIngredients", ingredients
             ));
-            response.put("message", "食材识别和菜谱推荐成功");
+            response.put("message", "食材识别成功");
             
             return ResponseEntity.ok(response);
             
@@ -150,27 +135,12 @@ public class AIController {
             Map<String, Object> data = (Map<String, Object>) recognitionResult.get("data");
             String dishName = (String) data.get("dishName");
             
-            // 步骤3：调用推荐服务获取相关菜谱
-            List<Recipe> recommendedRecipes = callRecommendationService(Arrays.asList(dishName), "dish", limit);
-            
-            // 步骤4：构建返回数据
-            List<Map<String, Object>> recipesWithInfo = new ArrayList<>();
-            for (Recipe recipe : recommendedRecipes) {
-                Map<String, Object> recipeData = new HashMap<>();
-                recipeData.put("recipe", recipe);
-                recipeData.put("similarity", calculateDishSimilarity(recipe, dishName));
-                recipeData.put("reason", generateRecommendationReason(recipe, dishName));
-                recipesWithInfo.add(recipeData);
-            }
-            
             response.put("status", "success");
             response.put("data", Map.of(
                 "mode", "dish-to-recipe",
-                "recognizedDish", data,
-                "recommendedRecipes", recipesWithInfo,
-                "totalCount", recipesWithInfo.size()
+                "recognizedDish", data
             ));
-            response.put("message", "成品识别和菜谱推荐成功");
+            response.put("message", "成品识别成功");
             
             return ResponseEntity.ok(response);
             
@@ -342,18 +312,18 @@ public class AIController {
      * @return 推荐的菜谱列表
      */
     private List<Recipe> callRecommendationService(List<String> items, String mode, Integer limit) {
-        // TODO: 这里应该调用算法同学的推荐服务
-        // 目前使用模拟数据
+        // 模拟推荐数据，不查询数据库
+        List<Recipe> mockRecipes = new ArrayList<>();
         
         if ("ingredient".equals(mode)) {
             // 基于食材推荐菜谱
-            return getRecommendedRecipes(items, limit);
+            mockRecipes = generateMockRecipesByIngredients(items, limit);
         } else if ("dish".equals(mode)) {
             // 基于菜名推荐相关菜谱
-            return getRecommendedRecipesByDish(items.get(0), limit);
+            mockRecipes = generateMockRecipesByDish(items.get(0), limit);
         }
         
-        return new ArrayList<>();
+        return mockRecipes;
     }
     
     /**
@@ -453,6 +423,87 @@ public class AIController {
         }
         
         return recommendedRecipes;
+    }
+    
+    /**
+     * 基于食材生成模拟菜谱
+     * 
+     * @param ingredients 食材列表
+     * @param limit 数量限制
+     * @return 模拟菜谱列表
+     */
+    private List<Recipe> generateMockRecipesByIngredients(List<String> ingredients, Integer limit) {
+        List<Recipe> mockRecipes = new ArrayList<>();
+        
+        // 模拟菜谱数据
+        String[] recipeNames = {"番茄炒蛋", "宫保鸡丁", "红烧肉", "麻婆豆腐", "糖醋里脊", "鱼香肉丝", "青椒土豆丝", "蒜蓉西兰花"};
+        String[] descriptions = {"经典家常菜，简单易做", "川菜经典，麻辣鲜香", "软糯香甜，老少皆宜", "麻辣下饭，口感丰富"};
+        
+        for (int i = 0; i < Math.min(limit, recipeNames.length); i++) {
+            Recipe recipe = new Recipe();
+            recipe.setId((long) (i + 1));
+            recipe.setTitle(recipeNames[i]);
+            recipe.setDescription(descriptions[i % descriptions.length]);
+            recipe.setCoverImage("https://example.com/recipe" + (i + 1) + ".jpg");
+            recipe.setIngredients("[{\"name\":\"" + String.join("\",\"name\":\"", ingredients) + "\"},{\"name\":\"调料\"}]");
+            recipe.setSteps("[{\"step\":1,\"description\":\"准备食材\"},{\"step\":2,\"description\":\"开始制作\"}]");
+            recipe.setDifficulty(1 + (i % 3));
+            recipe.setCookTime(15 + (i * 5));
+            recipe.setServings(2 + (i % 3));
+            recipe.setCategoryId(1L);
+            recipe.setUserId(1L);
+            recipe.setLikeCount(100 + i * 10);
+            recipe.setCollectCount(50 + i * 5);
+            recipe.setViewCount(500 + i * 50);
+            recipe.setStatus(1);
+            
+            mockRecipes.add(recipe);
+        }
+        
+        return mockRecipes;
+    }
+    
+    /**
+     * 基于菜名生成模拟相关菜谱
+     * 
+     * @param dishName 菜名
+     * @param limit 数量限制
+     * @return 模拟菜谱列表
+     */
+    private List<Recipe> generateMockRecipesByDish(String dishName, Integer limit) {
+        List<Recipe> mockRecipes = new ArrayList<>();
+        
+        // 基于菜名生成相关菜谱
+        String[] relatedRecipes = {
+            dishName + "(经典版)",
+            dishName + "(家常版)", 
+            dishName + "(川味版)",
+            "改良" + dishName,
+            "简易" + dishName
+        };
+        
+        for (int i = 0; i < Math.min(limit, relatedRecipes.length); i++) {
+            Recipe recipe = new Recipe();
+            recipe.setId((long) (i + 1));
+            recipe.setTitle(relatedRecipes[i]);
+            recipe.setDescription("与" + dishName + "相关的美味菜谱");
+            recipe.setCoverImage("https://example.com/dish" + (i + 1) + ".jpg");
+            recipe.setIngredients("[{\"name\":\"主料\"},{\"name\":\"调料\"}]");
+            recipe.setSteps("[{\"step\":1,\"description\":\"准备食材\"},{\"step\":2,\"description\":\"开始制作\"}]");
+            recipe.setDifficulty(1 + (i % 3));
+            recipe.setCookTime(20 + (i * 5));
+            recipe.setServings(2 + (i % 3));
+            recipe.setCategoryId(1L);
+            recipe.setUserId(1L);
+            recipe.setLikeCount(80 + i * 8);
+            recipe.setCollectCount(40 + i * 4);
+            recipe.setViewCount(400 + i * 40);
+            recipe.setStatus(1);
+            
+            mockRecipes.add(recipe);
+        }
+        
+        return mockRecipes;
     }
     
     private List<Map<String, Object>> generateMockRecognitionResult() {
