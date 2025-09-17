@@ -38,12 +38,6 @@
             <version>2.3.2</version>
         </dependency>
 
-        <dependency>
-            <groupId>com.xiaomi</groupId>
-            <artifactId>keycenter-agent-client</artifactId>
-            <version>2.1.10</version>
-        </dependency>
-
         <!-- MySQL Connector for MySQL 8.0 -->
         <dependency>
             <groupId>mysql</groupId>
