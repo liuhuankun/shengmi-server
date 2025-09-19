@@ -12,10 +12,16 @@ public class User {
     
     private Long id;
     private String username;
-    private String email;
+
     private String password;
     private String nickname;
-    private String avatarUrl;
+    private String avatar; // 头像url
+    private String info; // 个人简介
+    private Integer focus; // 关注数
+    private Integer follower; // 粉丝数
+    private Integer collect; // 收藏菜谱数
+    private Integer recipe; // 发布菜谱数
+
     private String phone;
     private Integer gender; // 性别:0-未知,1-男,2-女
     private Integer status; // 状态:0-禁用,1-启用
@@ -25,9 +31,8 @@ public class User {
     // 构造函数
     public User() {}
     
-    public User(String username, String email, String password) {
+    public User(String username, String password) {
         this.username = username;
-        this.email = email;
         this.password = password;
         this.status = 1; // 默认启用
         this.createTime = LocalDateTime.now();
@@ -51,13 +56,7 @@ public class User {
         this.username = username;
     }
     
-    public String getEmail() {
-        return email;
-    }
-    
-    public void setEmail(String email) {
-        this.email = email;
-    }
+
     
     public String getPassword() {
         return password;
@@ -75,13 +74,55 @@ public class User {
         this.nickname = nickname;
     }
     
-    public String getAvatarUrl() {
-        return avatarUrl;
+    public String getAvatar() {
+        return avatar;
     }
     
-    public void setAvatarUrl(String avatarUrl) {
-        this.avatarUrl = avatarUrl;
+    public void setAvatar(String avatar) {
+        this.avatar = avatar;
     }
+    
+    public String getInfo() {
+        return info;
+    }
+    
+    public void setInfo(String info) {
+        this.info = info;
+    }
+    
+    public Integer getFocus() {
+        return focus;
+    }
+    
+    public void setFocus(Integer focus) {
+        this.focus = focus;
+    }
+    
+    public Integer getFollower() {
+        return follower;
+    }
+    
+    public void setFollower(Integer follower) {
+        this.follower = follower;
+    }
+    
+    public Integer getCollect() {
+        return collect;
+    }
+    
+    public void setCollect(Integer collect) {
+        this.collect = collect;
+    }
+    
+    public Integer getRecipe() {
+        return recipe;
+    }
+    
+    public void setRecipe(Integer recipe) {
+        this.recipe = recipe;
+    }
+    
+
     
     public String getPhone() {
         return phone;
@@ -128,10 +169,15 @@ public class User {
         return "User{" +
                 "id=" + id +
                 ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
+
                 ", password='" + password + '\'' +
                 ", nickname='" + nickname + '\'' +
-                ", avatarUrl='" + avatarUrl + '\'' +
+                ", avatar='" + avatar + '\'' +
+                ", info='" + info + '\'' +
+                ", focus=" + focus +
+                ", follower=" + follower +
+                ", collect=" + collect +
+                ", recipe=" + recipe +
                 ", phone='" + phone + '\'' +
                 ", gender=" + gender +
                 ", status=" + status +
